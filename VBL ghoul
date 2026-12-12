@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>10 причин, почему GHOUL должен ливнуть из VBL</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  
+  body {
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg, #1a0000, #3d0000, #1a0000);
+    color: #fff;
+    min-height: 100vh;
+    padding: 40px 20px;
+    overflow-x: hidden;
+  }
+  
+  .container { max-width: 900px; margin: 0 auto; }
+  
+  header {
+    text-align: center;
+    margin-bottom: 60px;
+    animation: fadeIn 1s ease;
+  }
+  
+  h1 {
+    font-size: 2.8rem;
+    background: linear-gradient(90deg, #ff0000, #ff6b6b, #ff0000);
+    background-size: 300% 100%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: shimmer 2s linear infinite;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+  }
+  
+  .subtitle {
+    color: #ff9999;
+    font-size: 1.1rem;
+    font-style: italic;
+  }
+  
+  .player-badge {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 10px 30px;
+    background: rgba(255,0,0,0.15);
+    border: 1px solid rgba(255,0,0,0.4);
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: #ff4444;
+    box-shadow: 0 0 25px rgba(255,0,0,0.3);
+  }
+  
+  @keyframes shimmer {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 300% 50%; }
+  }
+  
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  
+  .reason {
+    background: rgba(255,0,0,0.05);
+    border: 1px solid rgba(255,0,0,0.15);
+    border-left: 4px solid #ff0000;
+    border-radius: 12px;
+    padding: 25px 30px;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 25px;
+    align-items: flex-start;
+    transition: all 0.3s ease;
+    animation: slideIn 0.6s ease backwards;
+  }
+  
+  .reason:nth-child(1) { animation-delay: 0.1s; }
+  .reason:nth-child(2) { animation-delay: 0.2s; }
+  .reason:nth-child(3) { animation-delay: 0.3s; }
+  .reason:nth-child(4) { animation-delay: 0.4s; }
+  .reason:nth-child(5) { animation-delay: 0.5s; }
+  .reason:nth-child(6) { animation-delay: 0.6s; }
+  .reason:nth-child(7) { animation-delay: 0.7s; }
+  .reason:nth-child(8) { animation-delay: 0.8s; }
+  .reason:nth-child(9) { animation-delay: 0.9s; }
+  .reason:nth-child(10) { animation-delay: 1.0s; }
+  
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  
+  .reason:hover {
+    transform: translateX(10px) scale(1.01);
+    background: rgba(255,0,0,0.1);
+    border-left-color: #ff6b6b;
+    box-shadow: 0 5px 30px rgba(255,0,0,0.3);
+  }
+  
+  .number {
+    font-size: 2.5rem;
+    font-weight: 900;
+    min-width: 70px;
+    text-align: center;
+    background: linear-gradient(180deg, #ff0000, #ff6b00);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    line-height: 1;
+  }
+  
+  .reason-content h3 {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+    color: #ff6b6b;
+  }
+  
+  .reason-content p {
+    color: #d8c8c8;
+    line-height: 1.6;
+    font-size: 1rem;
+  }
+  
+  footer {
+    text-align: center;
+    margin-top: 60px;
+    padding: 30px;
+    border-top: 1px solid rgba(255,0,0,0.2);
+  }
+  
+  .cta {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: #ff4444;
+    margin-bottom: 10px;
+    animation: pulse 1.5s ease-in-out infinite;
+  }
+  
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.06); }
+  }
+  
+  .signature {
+    color: #996666;
+    font-size: 0.9rem;
+  }
+  
+  @media (max-width: 600px) {
+    h1 { font-size: 1.8rem; }
+    .reason { flex-direction: column; gap: 10px; padding: 20px; }
+    .number { font-size: 2rem; }
+  }
+</style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>10 причин, почему GHOUL должен ливнуть из VBL</h1>
+      <p class="subtitle">Волейбол 3×3 в Roblox. GHOUL, площадка плачет от твоей игры.</p>
+      <div class="player-badge">💀 Игрок: GHOUL</div>
+    </header>
+    
+    <main>
+      <div class="reason">
+        <div class="number">01</div>
+        <div class="reason-content">
+          <h3>Подача — генератор подарков</h3>
+          <p>GHOUL подаёт так, что соперники даже не двигаются — мяч сам летит в сетку или в аут. Каждая его подача — это бесплатное очко врагам. В VBL 3×3 подача — это оружие, а у GHOUL она стреляет ему же в ногу. Бот с лёгкой сложности подаёт лучше.</p>
+        </div>
+      </div>
+      
+      <div class="reason">
+        <div class="number">02</div>
+        <div class="reason-content">
+          <h3>Приём — дырявое ведро</h3>
+          <p>Мяч летит в GHOUL — мяч летит в аут. Его приём настолько кривой, что соперники специально целят в него, потому что знают: это гарантированный розыгрыш. В 3×3 приём — это фундамент, но у GHOUL вместо рук решето. Он не принимает мяч, он его отбивает куда попало.</p>
+        </div>
+      </div>
+      
+      <div class="reason">
+        <div class="number">03</div>
+        <div class="reason-content">
+          <h3>Блок — чистая декорация</h3>
+          <p>GHOUL прыгает на блок на полсекунды позже, чем надо, и с задержкой, как будто у него пинг 500. Его блок — это просто красивая поза. Атакующие пробивают его по прямой и ржут. В 3×3 блок — это стена, а у GHOUL — картонные декорации.</p>
+        </div>
+      </div>
+      
+      <div class="reason">
+        <div class="number">04</div>
+        <div class="reason-content">
+          <h3>Атака — три способа провалиться</h3>
+          <p>Когда GHOUL идёт на удар, есть три варианта: мяч в сетку, мяч в аут, мяч в блок. Весь его арсенал — это коллекция провалов. В VBL нападающий должен забивать, а GHOUL забивает только в свои ворота. Соперники его обожают — он кормит их очками.</p>
+        </div>
+      </div>
+      
+      <div class="reason">
+        <div class="number">05</div>
+        <div class="reason-content">
+          <h3>Позиционирование — хаос на площадке</h3>
+          <p>GHOUL бегает по площадке как курица с отрубленной головой: сталкивается с тиммейтами, открывает зоны, стоит не там, где надо. В 3×3 позиции — это всё, но у GHOUL их просто нет. Команда с ним играет в 2.5 игрока, а не в три. Он не помогает — он мешает.</p>
+        </div>
+      </div>
+      
+      <div class="reason">
+        <div class="number">06</div>
+        <div class="reason-content">
+          <h3>Не читает игру вообще</h3>
+          <p>В VBL 3×3 всё решает чтение: куда пойдёт пас, кто пойдёт на блок, где открытая зона. GHOUL не читает ничего. Он реагирует с задержкой в секунду, а за секунду в волейболе мяч уже упал. Его мозг отключён, а руки работают отдельно и против него.</p>
+        </div>
+      </div>
+      
+      <div class="reason">
+        <div class="number">07</div>
+        <div class="reason-content">
+          <h3>Токсичит, но сам ничего не делает</h3>
+          <p>GHOUL любит писать в чат «пас норм», «блок ставь», «куда полез», но сам сливает подачи и приём. Он обвиняет тиммейтов в каждом проигранном розыгрыше, хотя сам — главная причина лузов. Самый громкий в чате — самый бесполезный на площадке. Классика VBL.</p>
+        </div>
+      </div>
+      
+      <div class="reason">
+        <div class="number">08</div>
+        <div class="reason-content">
+          <h3>Статистика — дно пробито</h3>
+          <p>У GHOUL больше ошибок, чем выигранных розыгрышей. В VBL 3×3 ошибка на подаче или приёме = очко сопернику. GHOUL стабильно приносит врагам больше очков, чем своей команде. Он буквально играет на две команды — только не на свою. Его профиль — это не достижения, а список провалов.</p>
+        </div>
+      </div>
+      
+      <div class="reason">
+        <div class="number">09</div>
+        <div class="reason-content">
+          <h3>Позор для всей тимы</h3>
+          <p>Когда GHOUL в лобби, остальные уже готовятся к проигрышу. В 3×3 один слабый игрок рушит всю команду: он не держит приём, не ставит блок, не забивает. Тиммейты мечтают о кнопке «кикнуть GHOUL» ещё до старта матча. Другие команды смеются: «А, это те, у которых GHOUL? Понятно».</p>
+        </div>
+      </div>
+      
+      <div class="reason">
+        <div class="number">10</div>
+        <div class="reason-content">
+          <h3>Хуже бота — это приговор</h3>
+          <p>В VBL есть боты, и они играют лучше GHOUL. Бот хотя бы подаёт через сетку, стоит на позиции и не токсичит в чат. GHOUL не может ни того, ни другого, ни третьего. Если бот полезнее — пора признать: площадка не твоя. Ливай, GHOUL, пока тиммейты не ливнули раньше тебя.</p>
+        </div>
+      </div>
+    </main>
+    
+    <footer>
+      <div class="cta">GHOUL, хватит позорить площадку. Ливай. 🏐🚪💀</div>
+      <p class="signature">Сделано с заботой о тиммейтах GHOUL и их нервах</p>
+    </footer>
+  </div>
+</body>
+</html>
